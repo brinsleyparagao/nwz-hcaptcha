@@ -1,4 +1,4 @@
-# NIBWOZ UI 1.2.0
+# NIBWOZ UI 1.4.0
 
 Kit visual único dos plugins WordPress da NIBWOZ: estrutura das telas, barra lateral, cabeçalho, cartões, botões, campos, interruptores, indicadores, avisos e estados. Estética Fluent adaptada à marca NIBWOZ: as 6 cores da marca e as fontes Manrope (texto) e Changa (marca). Extraído do NWZ Cache 1.0.3, que é a implementação de referência.
 
@@ -10,7 +10,7 @@ Kit visual único dos plugins WordPress da NIBWOZ: estrutura das telas, barra la
 |---|---|
 | `nibwoz-ui.css` | Todo o visual, limitado a `.nwz-ui`. Variáveis `--nwz-*`, classes `nwz-*`. |
 | `nibwoz-ui.js` | Comportamentos comuns: confirmação, alterações não salvas, botão ocupado. Sem dependências. |
-| `Ui.php` | Marcação padrão em PHP: estrutura, cabeçalho, aviso fixo, aviso temporário (toast), interruptor, número, indicador, selo, lista de definições. Namespace com a versão: `NIBWOZ\UI\V1_2_0`. |
+| `Ui.php` | Marcação padrão em PHP: estrutura, cabeçalho, aviso fixo, aviso temporário (toast), interruptor, número, indicador, selo, lista de definições e a seção Sobre completa (`Ui::about()`). Namespace com a versão: `NIBWOZ\UI\V1_4_0`. |
 | `fonts/` | Manrope variável (200–800) e Changa 800, em woff2, subconjuntos latin e latin-ext, com as licenças SIL OFL 1.1. Servidas pelo próprio plugin. |
 | `nibwoz-wordmark.svg` | Marca NIBWOZ, fonte Changa (800) convertida em contornos, cor `#004fac` (azul da marca). Não depende de fonte carregada. |
 | `reference/nibwoz-ui-referencia.html` | Página com todos os componentes, autossuficiente. É o que se aprova visualmente. |
@@ -19,7 +19,7 @@ Kit visual único dos plugins WordPress da NIBWOZ: estrutura das telas, barra la
 ## Como um plugin usa o kit
 
 1. Copiar a pasta inteira para `assets/nibwoz-ui/` do plugin, sem alterar nada, incluindo `fonts/` (a pasta `reference/` pode ficar de fora do pacote final).
-2. Carregar o PHP: `require_once PLUGIN_DIR . 'assets/nibwoz-ui/Ui.php';` e `use NIBWOZ\UI\V1_2_0\Ui;`.
+2. Carregar o PHP: `require_once PLUGIN_DIR . 'assets/nibwoz-ui/Ui.php';` e `use NIBWOZ\UI\V1_4_0\Ui;`.
 3. Na tela do plugin (só nela), em `admin_enqueue_scripts`:
    ```php
    $ui = Ui::enqueue( 'nwzc', PLUGIN_URL . 'assets/nibwoz-ui/' );
@@ -91,6 +91,7 @@ if ( isset( $_GET['settings-updated'] ) && ! $errors ) { // phpcs:ignore WordPre
 | Interruptor | `label.nwz-toggle > input[hidden=0] + input[type=checkbox][role=switch] + .nwz-toggle-control + .nwz-toggle-text(strong, small)` |
 | Campo | `.nwz-field > label + (input/select/textarea ou .nwz-input-unit) + small` · grades `.nwz-fields-2`, `.nwz-fields-3` |
 | Campo com botão | `.nwz-inline-field > label + div(input + .button)` |
+| Campo com botão e ajuda | `.nwz-field > .nwz-inline-field(label + div(input + .button)) + small` · a ajuda é filha direta de `.nwz-field`, fora do `.nwz-inline-field` |
 | Avisos | `.nwz-notice.is-success/.is-error/.is-warning/.is-info > .dashicons + div > p` · processo em andamento: `.nwz-running-note` com `.nwz-live` |
 | Aviso temporário | `.nwz-toast.is-success/.is-info[role=status][data-nwz-toast][data-nwz-toast-ms][hidden] > .dashicons + span` (via `Ui::toast()` ou evento `nwz:toast`) |
 | Estado e progresso | `.nwz-state`, `.nwz-pill.is-ok/.is-stale/.is-error`, `.nwz-meter > .nwz-meter-label + .nwz-track[role=progressbar] > span`, `.nwz-counters` |
@@ -149,6 +150,115 @@ As fontes vêm do Google Fonts, mas o kit as serve da própria pasta `fonts/`, s
 | `--nwz-radius-ctl` / `--nwz-radius` / `--nwz-radius-lg` | 6 / 8 / 12 px | Controles / indicadores / cartões |
 | Cabeçalho | gradiente `--nwz-blue` → `--nwz-blue-head-end`, 135° | Só no `nwz-page-head` |
 
+## Seção Sobre (`Ui::about()`, desde a 1.4.0)
+
+A seção Sobre é igual em todos os plugins NIBWOZ (modelo: NIBWOZ hCaptcha 1.3.8). `Ui::about( array $args )` monta tudo com componentes do kit, dentro do painel da seção Sobre do plugin:
+
+1. `Ui::page_head( kicker, title, intro )`.
+2. `.nwz-grid-2` com 4 cartões `section.nwz-card > h3`:
+   - **Development:** `Ui::dl()` com Developer (Brinsley Aragão), Company (NIBWOZ), Installed version (`version`) e Interface kit (`NIBWOZ UI` + `Ui::VERSION`).
+   - **Support and documentation:** texto, e-mail `falecom@nibwoz.com` (`mailto:`) e `.nwz-actions` com `dashicons-book` Knowledge base (`https://central.nibwoz.com/knowledgebase`) e `dashicons-sos` Open a ticket (`https://central.nibwoz.com/submitticket.php?step=2&deptid=1`).
+   - **About NIBWOZ:** texto e `.nwz-actions` com `.button-primary` `dashicons-admin-site-alt3` NIBWOZ website (`https://nibwoz.com/`) e `dashicons-building` About the company (`https://nibwoz.com/sobre/`).
+   - **Storage and connections:** `ul.nwz-list` com os itens do plugin (`storage_items`) e o link da política de privacidade (`https://nibwoz.com/politica-de-privacidade/`).
+3. Segunda `.nwz-grid-2`, só se o plugin passar ao menos um callback: `section.nwz-card.nwz-card-critical` (Uninstall) e `section.nwz-card.nwz-danger` (Restore default settings). O kit desenha o cartão e o título; o callback do plugin imprime o formulário inteiro (ação, nonce, `Ui::toggle`, confirmação e botão com `data-nwz-busy-on-submit`).
+
+Nomes, links, e-mail e ícones são fixos no kit. Links externos com `target="_blank" rel="noopener noreferrer"`; ícones com `aria-hidden="true"`. Saída escapada (`esc_html`, `esc_url`, `wp_kses_post` nos itens de armazenamento, que aceitam HTML simples como `<code>`). Sem a faixa `.nwz-about-hero` (a marca já está na barra lateral; a classe continua no CSS só por compatibilidade).
+
+### Chaves de `$args` e textos-padrão
+
+O kit não tem textos próprios. Cada plugin copia esta tabela para o PHP com o seu text domain (`__( 'Development', 'nibwoz-exemplo' )`) e a tradução pt_BR para o `.po`.
+
+| Chave | Inglês (texto-fonte) | pt_BR |
+|---|---|---|
+| `kicker` | Information | Informações |
+| `title` | About | Sobre |
+| `intro` | Development, environment, support and storage of <Plugin name>. | Desenvolvimento, ambiente, suporte e armazenamento do <Nome do plugin>. |
+| `development_title` | Development | Desenvolvimento |
+| `developer_label` | Developer | Desenvolvedor |
+| `company_label` | Company | Empresa |
+| `version_label` | Installed version | Versão instalada |
+| `kit_label` | Interface kit | Kit de interface |
+| `support_title` | Support and documentation | Suporte e documentação |
+| `support_text` | For questions about the plugin or services, use the official company channels. | Para dúvidas sobre o plugin ou os serviços, use os canais oficiais da empresa. |
+| `kb_label` | Knowledge base | Base de conhecimento |
+| `ticket_label` | Open a ticket | Abrir chamado |
+| `nibwoz_title` | About NIBWOZ | Sobre a NIBWOZ |
+| `nibwoz_text` | Hosting, WordPress, domains, development and technical support. | Hospedagem, WordPress, domínios, desenvolvimento e suporte técnico. |
+| `site_label` | NIBWOZ website | Site da NIBWOZ |
+| `company_link_label` | About the company | Conheça a empresa |
+| `storage_title` | Storage and connections | Armazenamento e conexões |
+| `privacy_label` | NIBWOZ privacy policy | Política de privacidade da NIBWOZ |
+| `uninstall_title` | Uninstall | Desinstalação |
+| `restore_title` | Restore default settings | Restaurar configuração padrão |
+
+Dados, não textos:
+
+| Chave | Tipo | Conteúdo |
+|---|---|---|
+| `version` | string | Constante de versão do plugin |
+| `storage_items` | string[] | 2 a 4 itens do plugin: onde ficam os dados, que conexões externas faz (e se envia algo à NIBWOZ), o que a desinstalação mantém ou remove. Aceitam HTML simples (`wp_kses_post`) |
+| `uninstall` | callable (opcional) | Imprime o formulário do cartão Uninstall |
+| `restore` | callable (opcional) | Imprime o formulário do cartão Restore default settings |
+
+Textos usuais dentro dos callbacks (do plugin, não do kit): Delete all data on uninstall → Apagar todos os dados ao desinstalar; Save preference → Salvar preferência.
+
+```php
+Ui::about(
+	array(
+		'kicker'             => __( 'Information', 'nibwoz-exemplo' ),
+		'title'              => __( 'About', 'nibwoz-exemplo' ),
+		/* translators: Plugin name. */
+		'intro'              => sprintf( __( 'Development, environment, support and storage of %s.', 'nibwoz-exemplo' ), 'NIBWOZ Exemplo' ),
+		'development_title'  => __( 'Development', 'nibwoz-exemplo' ),
+		'developer_label'    => __( 'Developer', 'nibwoz-exemplo' ),
+		'company_label'      => __( 'Company', 'nibwoz-exemplo' ),
+		'version_label'      => __( 'Installed version', 'nibwoz-exemplo' ),
+		'kit_label'          => __( 'Interface kit', 'nibwoz-exemplo' ),
+		'support_title'      => __( 'Support and documentation', 'nibwoz-exemplo' ),
+		'support_text'       => __( 'For questions about the plugin or services, use the official company channels.', 'nibwoz-exemplo' ),
+		'kb_label'           => __( 'Knowledge base', 'nibwoz-exemplo' ),
+		'ticket_label'       => __( 'Open a ticket', 'nibwoz-exemplo' ),
+		'nibwoz_title'       => __( 'About NIBWOZ', 'nibwoz-exemplo' ),
+		'nibwoz_text'        => __( 'Hosting, WordPress, domains, development and technical support.', 'nibwoz-exemplo' ),
+		'site_label'         => __( 'NIBWOZ website', 'nibwoz-exemplo' ),
+		'company_link_label' => __( 'About the company', 'nibwoz-exemplo' ),
+		'storage_title'      => __( 'Storage and connections', 'nibwoz-exemplo' ),
+		'privacy_label'      => __( 'NIBWOZ privacy policy', 'nibwoz-exemplo' ),
+		'uninstall_title'    => __( 'Uninstall', 'nibwoz-exemplo' ),
+		'restore_title'      => __( 'Restore default settings', 'nibwoz-exemplo' ),
+		'version'            => NIBWOZ_EXEMPLO_VERSION,
+		'storage_items'      => array(
+			__( 'Settings are stored in the site database (option <code>nibwoz_exemplo_settings</code>).', 'nibwoz-exemplo' ),
+			__( 'Nothing is sent to NIBWOZ.', 'nibwoz-exemplo' ),
+		),
+		'uninstall'          => array( $this, 'render_uninstall_form' ),
+		'restore'            => array( $this, 'render_restore_form' ),
+	)
+);
+```
+
+## Campos blindados (desde a 1.3.0)
+
+CSS de tema, de plugins ou do ambiente (hospedagem, painéis de terceiros) chegou a deixar o campo de senha com cerca de 49 px e borda mais escura num site de produção. Desde a 1.3.0 o kit fixa a aparência dos campos, das ajudas e do foco com o escopo `.wp-core-ui .wrap.nwz-ui` (especificidade 0,4,1) e `!important` em cada propriedade visual. Só um seletor com ID e `!important` ainda vence.
+
+| Elemento | Valores fixos |
+|---|---|
+| `input[type=text\|password\|email\|search\|tel\|number\|url]`, `select`, `textarea` | borda 1 px `--nwz-gray`, raio `--nwz-radius-ctl`, fundo `--nwz-surface`, texto `#1e1e1e` (cor do core), peso 400, sem `letter-spacing`, `text-transform` nem sombra fora do foco, `box-sizing: border-box`, margem 0 1 px |
+| Campos de uma linha e `select` | Manrope (`--nwz-font`) 14 px; 16 px abaixo de 783 px, como o core (evita zoom automático no iOS) |
+| Campos de uma linha | 40 px de altura (mínima e máxima), padding 0 12 px, `line-height: normal` |
+| `select` | 40 px, padding 0 24 px 0 12 px, `line-height` 38 px (abaixo de 783 px o core deixaria 42 px), seta do core (Dashicons `arrow-down-alt2`, 16 px, `right 8px top 55%`), `appearance: none` |
+| `textarea` | monoespaçada (`--nwz-font-mono`) 13 px, padding 8 px 12 px, altura mínima 96 px, margem 0 (largura total) |
+| Foco dos campos (`:focus` e `:focus-visible`) | sem contorno; borda `--nwz-blue` e anel `0 0 0 1px` azul (2 px de azul). Botões, links e `summary` mantêm o contorno de 2 px afastado 2 px, só no teclado |
+| `.nwz-inline-field > div` | `align-items: center`: o campo não estica até os 44 px do botão no celular; campo com margem 0 |
+| `.nwz-input-unit input`, `.nwz-danger-field input` | margem 0; na zona de perigo a borda fica `--nwz-orange-text` (5,05:1) fora do foco |
+| Ajudas (`.nwz-field > small`, `.nwz-toggle-text small`) | bloco, `--nwz-text-3`, Manrope 10,8333 px, `line-height` 1,45, peso 400, margem 0 (3 px acima no interruptor) |
+
+Decisões da 1.3.0:
+- `textarea` continua monoespaçada: nos plugins ela recebe listas de caminhos, regras e trechos técnicos, em que alinhar caracteres ajuda a ler.
+- A ajuda de campo do kit é sempre `small` (10,8333 px), filha direta de `.nwz-field` ou dentro de `.nwz-toggle-text`. `p.description` (13 px, do core) não faz parte do kit: nas telas do kit, troque por `small`. O tamanho de 10,8333 px é o que os plugins já mostravam (o `small` do navegador sobre 13 px); foi mantido para não mudar a aparência.
+- Campos de e-mail, busca e telefone entram na mesma proteção, para nenhum tipo de campo de texto ficar de fora.
+- Plugins que tinham uma cópia desta camada no próprio CSS (hCaptcha 1.3.6 e 1.3.7) removem a cópia ao adotar a 1.3.0.
+
 ## Regras que não mudam
 
 - Tudo dentro de `.nwz-ui`. O kit não estiliza nada fora das telas dos plugins, e o módulo Fluent Design do NWZ WP Control não altera as telas dos plugins.
@@ -161,7 +271,7 @@ As fontes vêm do Google Fonts, mas o kit as serve da própria pasta `fonts/`, s
 
 ## Atualizar o kit
 
-1. Alterar aqui, subir a versão (`VERSION` em `Ui.php`, cabeçalhos do CSS e do JS, `CHANGELOG.md`) e trocar o namespace para a nova versão (por exemplo `V1_3_0`).
+1. Alterar aqui, subir a versão (`VERSION` em `Ui.php`, cabeçalhos do CSS e do JS, `CHANGELOG.md`) e trocar o namespace para a nova versão (por exemplo `V1_5_0`).
 2. Regenerar a página de referência e conferir: axe sem violações, cor dos ícones igual à do texto, 1440 px e 390 px.
 3. Publicar o kit nas referências do projeto.
 4. Em cada plugin, numa versão nova do plugin: copiar a pasta, trocar o `use` do namespace e testar no brinsley.com.br com o Elementor ativo.
@@ -174,5 +284,6 @@ Os plugins não se atualizam sozinhos quando o kit muda: cada um acompanha na su
 - Elementor ativo; esquemas de cores Padrão e Moderno.
 - Ícones de todos os botões na cor do texto (inclusive desativados).
 - Aviso de alterações não salvas aparece e some; salvar pela barra lateral funciona em todas as telas com formulário.
-- axe sem violações; navegação por teclado com foco visível.
+- axe sem violações; navegação por teclado com foco visível (campos: borda azul de 2 px; botões: contorno de 2 px).
+- Campos e ajudas iguais aos da página de referência, inclusive com CSS hostil injetado na página (altura, borda, fonte, cor, sombra, foco, seta do select, `small`).
 - Nenhum CSS ou JS do kit carregado fora das telas do plugin.

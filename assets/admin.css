@@ -1,13 +1,11 @@
 /*
- * NIBWOZ hCaptcha 1.3.2 — somente o que é exclusivo do plugin, por cima do NIBWOZ UI 1.2.0.
+ * NIBWOZ hCaptcha 1.3.8 — somente o que é exclusivo do plugin, por cima do NIBWOZ UI 1.3.0.
+ * Campos, ajudas e foco vêm blindados do próprio kit desde a 1.3.0; a cópia que existia aqui (1.3.6/1.3.7) foi removida.
  * Cores apenas pelos tokens --nwz-* do kit.
  */
 
 /* Seções alternadas pela barra lateral sem recarregar a página. */
 .nwz-hc-panel[hidden] { display: none !important; }
-
-/* Chaves: fonte monoespaçada (Site key e Secret key). O campo com botão é o .nwz-inline-field do kit. */
-.nwz-hc-admin .nwz-hc-key { font-family: var(--nwz-font-mono); }
 
 /* IP atual com ação de inclusão rápida. */
 .nwz-hc-current-ip {
@@ -49,6 +47,3 @@
 
 /* Chaves empilhadas em largura total, para o botão do campo da Secret key caber ao lado do campo. */
 .nwz-hc-keys { display: grid; gap: 16px; max-width: 760px; }
-
-/* Versão 1.3.3: o kit 1.2.0 não estiliza input[type=password]; mesma borda e raio dos campos de texto do kit. */
-.nwz-hc-admin input[type="password"] { border-color: var(--nwz-gray); border-radius: var(--nwz-radius-ctl); }

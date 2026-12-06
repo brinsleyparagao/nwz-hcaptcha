@@ -4,7 +4,7 @@ Tags: hcaptcha, captcha, spam, login, woocommerce
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 1.3.4
+Stable tag: 1.3.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,6 +77,25 @@ The plugin stores its settings, including the hCaptcha keys and the whitelist, i
 
 == Changelog ==
 
+= 1.3.11 =
+* LICENSE file (GNU GPL v2) included. No change to settings or behavior.
+
+= 1.3.9 =
+* Interface updated to the NIBWOZ UI 1.4.0 kit: the About section is built by the kit and is the same in every NIBWOZ plugin. No change to settings or behavior.
+
+= 1.3.8 =
+* Interface updated to the NIBWOZ UI 1.3.0 kit, which now includes the protected field styles and the blue-border focus. No visual change.
+
+= 1.3.7 =
+* Focused settings fields show only the blue border, without the extra outer outline.
+
+= 1.3.6 =
+* Settings fields and help texts keep their look when the theme, other plugins or the hosting environment add their own form styles.
+
+= 1.3.5 =
+* All text, password, number and select fields share the same border, font, height and focus outline from the NIBWOZ UI kit; the Site key no longer uses a monospace font.
+* Field help texts use a single style, including the Secret key notes.
+
 = 1.3.4 =
 * The "Settings saved" confirmation always appears after saving, even when the browser or another plugin requests the page more than once.
 
@@ -115,5 +134,5 @@ The plugin stores its settings, including the hCaptcha keys and the whitelist, i
 
 == Upgrade Notice ==
 
-= 1.3.4 =
-Reliable save confirmation. Settings are kept.
+= 1.3.11 =
+License file included. Settings are kept.

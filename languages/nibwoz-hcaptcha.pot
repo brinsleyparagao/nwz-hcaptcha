@@ -1,9 +1,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: NIBWOZ hCaptcha 1.3.4\n"
+"Project-Id-Version: NIBWOZ hCaptcha 1.3.11\n"
 "Report-Msgid-Bugs-To: falecom@nibwoz.com\n"
-"POT-Creation-Date: 2026-11-24 03:19+0000\n"
+"POT-Creation-Date: 2026-12-06 23:34+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -14,15 +14,15 @@ msgstr ""
 msgid "%1$d of %2$d active"
 msgstr ""
 
-#: includes/admin.php:284 includes/admin.php:530
+#: includes/admin.php:284 includes/admin.php:534
 msgid "About"
 msgstr ""
 
-#: includes/admin.php:539
+#: includes/admin.php:546
 msgid "About NIBWOZ"
 msgstr ""
 
-#: includes/admin.php:539
+#: includes/admin.php:549
 msgid "About the company"
 msgstr ""
 
@@ -118,7 +118,7 @@ msgstr ""
 msgid "Compact"
 msgstr ""
 
-#: includes/admin.php:534
+#: includes/admin.php:539
 msgid "Company"
 msgstr ""
 
@@ -205,7 +205,7 @@ msgstr ""
 msgid "Deactivate the previous NIBWOZ hCaptcha MU plugin and other hCaptcha integrations before activating."
 msgstr ""
 
-#: includes/admin.php:543
+#: includes/admin.php:575
 msgid "Delete all data on uninstall"
 msgstr ""
 
@@ -225,16 +225,18 @@ msgstr ""
 msgid "Detection only reports the status; this option is never changed automatically."
 msgstr ""
 
-#: includes/admin.php:533
+#: includes/admin.php:538
 msgid "Developer"
 msgstr ""
 
-#: includes/admin.php:531
+#: includes/admin.php:537
 msgid "Development"
 msgstr ""
 
-#: includes/admin.php:530
-msgid "Development, environment, support and storage of NIBWOZ hCaptcha."
+#. %s: plugin name.
+#: includes/admin.php:536
+#, php-format
+msgid "Development, environment, support and storage of %s."
 msgstr ""
 
 #: includes/admin.php:408 includes/admin.php:521 includes/admin.php:522
@@ -297,7 +299,7 @@ msgstr ""
 msgid "Fix header forwarding before enabling trust."
 msgstr ""
 
-#: includes/admin.php:538
+#: includes/admin.php:543
 msgid "For questions about the plugin or services, use the official company channels."
 msgstr ""
 
@@ -321,11 +323,11 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
-#: includes/admin.php:539
+#: includes/admin.php:547
 msgid "Hosting, WordPress, domains, development and technical support."
 msgstr ""
 
-#: includes/admin.php:548
+#: includes/admin.php:586
 msgid "I understand that all other settings will be restored; if I uncheck the option above, both keys will also be deleted."
 msgstr ""
 
@@ -345,7 +347,7 @@ msgstr ""
 msgid "Inconclusive"
 msgstr ""
 
-#: includes/admin.php:530
+#: includes/admin.php:533
 msgid "Information"
 msgstr ""
 
@@ -353,11 +355,11 @@ msgstr ""
 msgid "Installation"
 msgstr ""
 
-#: includes/admin.php:535
+#: includes/admin.php:540
 msgid "Installed version"
 msgstr ""
 
-#: includes/admin.php:536
+#: includes/admin.php:541
 msgid "Interface kit"
 msgstr ""
 
@@ -369,7 +371,7 @@ msgstr ""
 msgid "Invisible"
 msgstr ""
 
-#: includes/admin.php:547
+#: includes/admin.php:585
 msgid "Keep current Site key and Secret key"
 msgstr ""
 
@@ -385,7 +387,7 @@ msgstr ""
 msgid "Key visible."
 msgstr ""
 
-#: includes/admin.php:538
+#: includes/admin.php:544
 msgid "Knowledge base"
 msgstr ""
 
@@ -441,11 +443,11 @@ msgstr ""
 msgid "NIBWOZ hCaptcha: the old PHP configuration file is still in use. Review and save under Tools → NWZ hCaptcha before removing the file."
 msgstr ""
 
-#: includes/admin.php:540
+#: includes/admin.php:551
 msgid "NIBWOZ privacy policy"
 msgstr ""
 
-#: includes/admin.php:539
+#: includes/admin.php:548
 msgid "NIBWOZ website"
 msgstr ""
 
@@ -473,7 +475,7 @@ msgstr ""
 msgid "Not present"
 msgstr ""
 
-#: includes/admin.php:544
+#: includes/admin.php:576
 msgid "Off is the safe default: deactivating or deleting the plugin keeps the data for a possible reinstall. The legacy PHP file and the temporary log are not removed."
 msgstr ""
 
@@ -481,7 +483,7 @@ msgstr ""
 msgid "One proxy IP or CIDR per line; never enter the visitor IP."
 msgstr ""
 
-#: includes/admin.php:538
+#: includes/admin.php:545
 msgid "Open a ticket"
 msgstr ""
 
@@ -546,11 +548,11 @@ msgstr ""
 msgid "Resets the challenge when the token expires."
 msgstr ""
 
-#: includes/admin.php:545 includes/admin.php:549
+#: includes/admin.php:553 includes/admin.php:587
 msgid "Restore default settings"
 msgstr ""
 
-#: includes/admin.php:545
+#: includes/admin.php:583
 msgid "Restores forms, appearance, security, network, whitelist, diagnostics and the uninstall preference."
 msgstr ""
 
@@ -570,7 +572,7 @@ msgstr ""
 msgid "Right"
 msgstr ""
 
-#: includes/admin.php:544
+#: includes/admin.php:576
 msgid "Save preference"
 msgstr ""
 
@@ -606,7 +608,7 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/admin.php:540
+#: includes/admin.php:556
 msgid "Settings are stored in this WordPress database; the secret key is not displayed in the panel."
 msgstr ""
 
@@ -666,11 +668,11 @@ msgstr ""
 msgid "Space below (px)"
 msgstr ""
 
-#: includes/admin.php:540
+#: includes/admin.php:550
 msgid "Storage and connections"
 msgstr ""
 
-#: includes/admin.php:538
+#: includes/admin.php:542
 msgid "Support and documentation"
 msgstr ""
 
@@ -686,7 +688,7 @@ msgstr ""
 msgid "The current IP is already covered by the whitelist."
 msgstr ""
 
-#: includes/admin.php:540
+#: includes/admin.php:558
 msgid "The diagnostic log, if enabled, is kept in the server temporary folder. Uninstalling does not remove the log or the legacy PHP file."
 msgstr ""
 
@@ -694,7 +696,7 @@ msgstr ""
 msgid "The origin is Cloudflare, but the header with the visitor IP is missing or invalid."
 msgstr ""
 
-#: includes/admin.php:540
+#: includes/admin.php:557
 msgid "The plugin loads the hCaptcha script and sends the token to the hCaptcha API for validation. It does not send settings or telemetry to NIBWOZ."
 msgstr ""
 
@@ -706,7 +708,7 @@ msgstr ""
 msgid "The saved key is loaded only when you use the show button."
 msgstr ""
 
-#: includes/admin.php:421
+#: includes/admin.php:420
 msgid "The show button requires administrator permission. Hiding a retrieved key clears the field; when empty, the saved key is kept."
 msgstr ""
 
@@ -762,7 +764,7 @@ msgstr ""
 msgid "Unavailable"
 msgstr ""
 
-#: includes/admin.php:541
+#: includes/admin.php:552
 msgid "Uninstall"
 msgstr ""
 
@@ -812,7 +814,7 @@ msgstr ""
 msgid "When enabled, administrators who are already logged in skip the challenge."
 msgstr ""
 
-#: includes/admin.php:543
+#: includes/admin.php:575
 msgid "When enabled, deleting the plugin from the dashboard removes all settings from the database, including the Site key and Secret key."
 msgstr ""
 

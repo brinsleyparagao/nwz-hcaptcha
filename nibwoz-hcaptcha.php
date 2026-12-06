@@ -2,7 +2,7 @@
 /**
  * Plugin Name: NIBWOZ hCaptcha
  * Description: Configurable hCaptcha protection for native WordPress and classic WooCommerce forms.
- * Version: 1.3.4
+ * Version: 1.3.11
  * Plugin URI: https://nibwoz.com/
  * Requires at least: 7.0
  * Requires PHP: 8.3
@@ -14,7 +14,7 @@
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
 defined( 'ABSPATH' ) || exit;
-define( 'NIBWOZ_HCAPTCHA_VERSION', '1.3.4' );
+define( 'NIBWOZ_HCAPTCHA_VERSION', '1.3.11' );
 define( 'NIBWOZ_HCAPTCHA_FILE', __FILE__ );
 // Traduções carregadas no init (WordPress 6.7+ avisa quando textos são traduzidos antes disso).
 add_action( 'init', static function () {

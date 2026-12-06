@@ -1,14 +1,18 @@
-# NIBWOZ hCaptcha — o GitHub recebe só o que o plugin precisa para funcionar
-# (o mesmo conteúdo do pacote de instalação nibwoz-hcaptcha.zip).
+# NIBWOZ hCaptcha — o GitHub recebe o plugin (o mesmo conteúdo do pacote nibwoz-hcaptcha.zip)
+# mais README.md, SECURITY.md e este arquivo.
 # Testes, documentação interna e pacotes gerados ficam só nesta pasta.
 
 # Uso interno: testes e documentação de homologação em português
 /tests/
-/README.md
+/NOTAS-INTERNAS.md
 /MATRIZ-DE-HOMOLOGACAO.md
 
-# Pacotes gerados a cada versão (nibwoz-hcaptcha.zip e nibwoz-hcaptcha-fonte.zip)
+# Pacotes gerados a cada versão (pasta dist/: instalação, fonte e raiz do GitHub)
+/dist/
 *.zip
+
+# Pasta criada pelo app do Claude
+/Claude outputs/
 
 # Configuração legada com chaves: nunca versionar
 nibwoz-hcaptcha-config.php

@@ -6,7 +6,7 @@ use function NIBWOZ\HCaptcha\Network\client_ip;
 use function NIBWOZ\HCaptcha\Network\cloudflare_status;
 use function NIBWOZ\HCaptcha\Network\in_rules;
 use const NIBWOZ\HCaptcha\Config\OPTION;
-use NIBWOZ\UI\V1_2_0\Ui;
+use NIBWOZ\UI\V1_4_0\Ui;
 defined( 'ABSPATH' ) || exit;
 require_once dirname( __DIR__ ) . '/assets/nibwoz-ui/Ui.php';
 // O nome completo permanece no plugin e no título; o menu tem rótulo abreviado.
@@ -256,9 +256,9 @@ function select_field( string $name, string $label, $value, array $choices, stri
     if ( '' !== $help ) { echo '<small id="' . esc_attr( $id ) . '-help">' . esc_html( $help ) . '</small>'; }
     echo '</div>';
 }
-function text_field( string $name, string $label, string $value, string $help = '', string $class = '' ): void {
+function text_field( string $name, string $label, string $value, string $help = '' ): void {
     $id = field_id( $name );
-    echo '<div class="nwz-field"><label for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label><input type="text" id="' . esc_attr( $id ) . '" name="' . esc_attr( OPTION . $name ) . '" value="' . esc_attr( $value ) . '" class="' . esc_attr( $class ) . '" spellcheck="false" autocomplete="off"' . ( '' !== $help ? ' aria-describedby="' . esc_attr( $id ) . '-help"' : '' ) . '>';
+    echo '<div class="nwz-field"><label for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label><input type="text" id="' . esc_attr( $id ) . '" name="' . esc_attr( OPTION . $name ) . '" value="' . esc_attr( $value ) . '" spellcheck="false" autocomplete="off"' . ( '' !== $help ? ' aria-describedby="' . esc_attr( $id ) . '-help"' : '' ) . '>';
     if ( '' !== $help ) { echo '<small id="' . esc_attr( $id ) . '-help">' . esc_html( $help ) . '</small>'; }
     echo '</div>';
 }
@@ -415,10 +415,10 @@ function page(): void {
     panel_open( 'keys', $active );
     Ui::page_head( __( 'Credentials', 'nibwoz-hcaptcha' ), __( 'Access keys', 'nibwoz-hcaptcha' ), __( 'Use the keys from the same site in hCaptcha. Leave the secret key empty to keep the current one.', 'nibwoz-hcaptcha' ) );
     echo '<section class="nwz-card"><h3>' . esc_html__( 'hCaptcha keys', 'nibwoz-hcaptcha' ) . '</h3><div class="nwz-hc-keys">';
-    text_field( '[site_key]', __( 'Site key', 'nibwoz-hcaptcha' ), (string) $config['site_key'], __( 'Public key shown in the widget.', 'nibwoz-hcaptcha' ), 'nwz-hc-key' );
+    text_field( '[site_key]', __( 'Site key', 'nibwoz-hcaptcha' ), (string) $config['site_key'], __( 'Public key shown in the widget.', 'nibwoz-hcaptcha' ) );
     // Versão 1.3.2: componente "Campo com botão" do kit; o botão do kit tem texto visível e alterna o tipo do campo.
-    echo '<div class="nwz-inline-field"><label for="nwz-hc-secret-key">' . esc_html__( 'Secret key (leave empty to keep the current one)', 'nibwoz-hcaptcha' ) . '</label><div><input id="nwz-hc-secret-key" class="nwz-hc-key" name="' . esc_attr( OPTION . '[secret_key]' ) . '" type="password" value="" placeholder="' . esc_attr( '' !== (string) $config['secret_key'] ? '••••••••••••••••' : __( 'Not configured', 'nibwoz-hcaptcha' ) ) . '" autocomplete="new-password" spellcheck="false" aria-describedby="nwz-hc-secret-status"><button type="button" class="button nwz-hc-reveal-secret" aria-pressed="false" aria-controls="nwz-hc-secret-key" data-hc-secret-url="' . esc_url( admin_url( 'admin-ajax.php' ) ) . '" data-hc-secret-nonce="' . esc_attr( wp_create_nonce( 'nibwoz_hcaptcha_reveal_secret' ) ) . '"><span class="dashicons dashicons-visibility" aria-hidden="true"></span><span class="nwz-hc-reveal-label">' . esc_html__( 'Show secret key', 'nibwoz-hcaptcha' ) . '</span></button></div><small id="nwz-hc-secret-status" role="status" aria-live="polite">' . esc_html__( 'The saved key is loaded only when you use the show button.', 'nibwoz-hcaptcha' ) . '</small></div>';
-    echo '</div><p class="description">' . esc_html__( 'The show button requires administrator permission. Hiding a retrieved key clears the field; when empty, the saved key is kept.', 'nibwoz-hcaptcha' ) . '</p></section></section>';
+    echo '<div class="nwz-field"><div class="nwz-inline-field"><label for="nwz-hc-secret-key">' . esc_html__( 'Secret key (leave empty to keep the current one)', 'nibwoz-hcaptcha' ) . '</label><div><input id="nwz-hc-secret-key" name="' . esc_attr( OPTION . '[secret_key]' ) . '" type="password" value="" placeholder="' . esc_attr( '' !== (string) $config['secret_key'] ? '••••••••••••••••' : __( 'Not configured', 'nibwoz-hcaptcha' ) ) . '" autocomplete="new-password" spellcheck="false" aria-describedby="nwz-hc-secret-help nwz-hc-secret-status"><button type="button" class="button nwz-hc-reveal-secret" aria-pressed="false" aria-controls="nwz-hc-secret-key" data-hc-secret-url="' . esc_url( admin_url( 'admin-ajax.php' ) ) . '" data-hc-secret-nonce="' . esc_attr( wp_create_nonce( 'nibwoz_hcaptcha_reveal_secret' ) ) . '"><span class="dashicons dashicons-visibility" aria-hidden="true"></span><span class="nwz-hc-reveal-label">' . esc_html__( 'Show secret key', 'nibwoz-hcaptcha' ) . '</span></button></div></div><small id="nwz-hc-secret-help">' . esc_html__( 'The show button requires administrator permission. Hiding a retrieved key clears the field; when empty, the saved key is kept.', 'nibwoz-hcaptcha' ) . '</small><small id="nwz-hc-secret-status" role="status" aria-live="polite">' . esc_html__( 'The saved key is loaded only when you use the show button.', 'nibwoz-hcaptcha' ) . '</small></div>';
+    echo '</div></section></section>';
 
     panel_open( 'contexts', $active );
     Ui::page_head( __( 'Coverage', 'nibwoz-hcaptcha' ), __( 'Protected forms', 'nibwoz-hcaptcha' ), __( 'Choose the native forms where the challenge is required.', 'nibwoz-hcaptcha' ) );
@@ -527,25 +527,62 @@ function page(): void {
     echo '</form>';
 
     panel_open( 'about', $active );
-    Ui::page_head( __( 'Information', 'nibwoz-hcaptcha' ), __( 'About', 'nibwoz-hcaptcha' ), __( 'Development, environment, support and storage of NIBWOZ hCaptcha.', 'nibwoz-hcaptcha' ) );
-    echo '<div class="nwz-grid-2"><section class="nwz-card"><h3>' . esc_html__( 'Development', 'nibwoz-hcaptcha' ) . '</h3>';
-    Ui::dl( [
-        [ __( 'Developer', 'nibwoz-hcaptcha' ), 'Brinsley Aragão' ],
-        [ __( 'Company', 'nibwoz-hcaptcha' ), 'NIBWOZ' ],
-        [ __( 'Installed version', 'nibwoz-hcaptcha' ), esc_html( NIBWOZ_HCAPTCHA_VERSION ) ],
-        [ __( 'Interface kit', 'nibwoz-hcaptcha' ), esc_html( 'NIBWOZ UI ' . Ui::VERSION ) ],
+    // Versão 1.3.9: seção Sobre montada pelo kit (Ui::about(), NIBWOZ UI 1.4.0); o plugin passa textos, versão,
+    // itens de armazenamento e só os formulários de desinstalação e restauração (o kit desenha cartão e título).
+    Ui::about( [
+        'kicker'             => __( 'Information', 'nibwoz-hcaptcha' ),
+        'title'              => __( 'About', 'nibwoz-hcaptcha' ),
+        /* translators: %s: plugin name. */
+        'intro'              => sprintf( __( 'Development, environment, support and storage of %s.', 'nibwoz-hcaptcha' ), 'NIBWOZ hCaptcha' ),
+        'development_title'  => __( 'Development', 'nibwoz-hcaptcha' ),
+        'developer_label'    => __( 'Developer', 'nibwoz-hcaptcha' ),
+        'company_label'      => __( 'Company', 'nibwoz-hcaptcha' ),
+        'version_label'      => __( 'Installed version', 'nibwoz-hcaptcha' ),
+        'kit_label'          => __( 'Interface kit', 'nibwoz-hcaptcha' ),
+        'support_title'      => __( 'Support and documentation', 'nibwoz-hcaptcha' ),
+        'support_text'       => __( 'For questions about the plugin or services, use the official company channels.', 'nibwoz-hcaptcha' ),
+        'kb_label'           => __( 'Knowledge base', 'nibwoz-hcaptcha' ),
+        'ticket_label'       => __( 'Open a ticket', 'nibwoz-hcaptcha' ),
+        'nibwoz_title'       => __( 'About NIBWOZ', 'nibwoz-hcaptcha' ),
+        'nibwoz_text'        => __( 'Hosting, WordPress, domains, development and technical support.', 'nibwoz-hcaptcha' ),
+        'site_label'         => __( 'NIBWOZ website', 'nibwoz-hcaptcha' ),
+        'company_link_label' => __( 'About the company', 'nibwoz-hcaptcha' ),
+        'storage_title'      => __( 'Storage and connections', 'nibwoz-hcaptcha' ),
+        'privacy_label'      => __( 'NIBWOZ privacy policy', 'nibwoz-hcaptcha' ),
+        'uninstall_title'    => __( 'Uninstall', 'nibwoz-hcaptcha' ),
+        'restore_title'      => __( 'Restore default settings', 'nibwoz-hcaptcha' ),
+        'version'            => NIBWOZ_HCAPTCHA_VERSION,
+        'storage_items'      => [
+            __( 'Settings are stored in this WordPress database; the secret key is not displayed in the panel.', 'nibwoz-hcaptcha' ),
+            __( 'The plugin loads the hCaptcha script and sends the token to the hCaptcha API for validation. It does not send settings or telemetry to NIBWOZ.', 'nibwoz-hcaptcha' ),
+            __( 'The diagnostic log, if enabled, is kept in the server temporary folder. Uninstalling does not remove the log or the legacy PHP file.', 'nibwoz-hcaptcha' ),
+        ],
+        'uninstall'          => static function () use ( $config ): void { about_uninstall_form( $config ); },
+        'restore'            => __NAMESPACE__ . '\\about_restore_form',
     ] );
-    echo '</section><section class="nwz-card"><h3>' . esc_html__( 'Support and documentation', 'nibwoz-hcaptcha' ) . '</h3><p>' . esc_html__( 'For questions about the plugin or services, use the official company channels.', 'nibwoz-hcaptcha' ) . '</p><p><a href="mailto:falecom@nibwoz.com">falecom@nibwoz.com</a></p><div class="nwz-actions"><a class="button" href="https://central.nibwoz.com/knowledgebase" target="_blank" rel="noopener noreferrer"><span class="dashicons dashicons-book" aria-hidden="true"></span>' . esc_html__( 'Knowledge base', 'nibwoz-hcaptcha' ) . '</a><a class="button" href="https://central.nibwoz.com/submitticket.php?step=2&amp;deptid=1" target="_blank" rel="noopener noreferrer"><span class="dashicons dashicons-sos" aria-hidden="true"></span>' . esc_html__( 'Open a ticket', 'nibwoz-hcaptcha' ) . '</a></div></section>';
-    echo '<section class="nwz-card"><h3>' . esc_html__( 'About NIBWOZ', 'nibwoz-hcaptcha' ) . '</h3><p>' . esc_html__( 'Hosting, WordPress, domains, development and technical support.', 'nibwoz-hcaptcha' ) . '</p><div class="nwz-actions"><a class="button button-primary" href="https://nibwoz.com/" target="_blank" rel="noopener noreferrer"><span class="dashicons dashicons-admin-site-alt3" aria-hidden="true"></span>' . esc_html__( 'NIBWOZ website', 'nibwoz-hcaptcha' ) . '</a><a class="button" href="https://nibwoz.com/sobre/" target="_blank" rel="noopener noreferrer"><span class="dashicons dashicons-building" aria-hidden="true"></span>' . esc_html__( 'About the company', 'nibwoz-hcaptcha' ) . '</a></div></section>';
-    echo '<section class="nwz-card"><h3>' . esc_html__( 'Storage and connections', 'nibwoz-hcaptcha' ) . '</h3><ul class="nwz-list"><li>' . esc_html__( 'Settings are stored in this WordPress database; the secret key is not displayed in the panel.', 'nibwoz-hcaptcha' ) . '</li><li>' . esc_html__( 'The plugin loads the hCaptcha script and sends the token to the hCaptcha API for validation. It does not send settings or telemetry to NIBWOZ.', 'nibwoz-hcaptcha' ) . '</li><li>' . esc_html__( 'The diagnostic log, if enabled, is kept in the server temporary folder. Uninstalling does not remove the log or the legacy PHP file.', 'nibwoz-hcaptcha' ) . '</li></ul><p><a href="https://nibwoz.com/politica-de-privacidade/" target="_blank" rel="noopener noreferrer">' . esc_html__( 'NIBWOZ privacy policy', 'nibwoz-hcaptcha' ) . '</a></p></section></div>';
-    echo '<div class="nwz-grid-2"><section class="nwz-card nwz-card-critical"><h3>' . esc_html__( 'Uninstall', 'nibwoz-hcaptcha' ) . '</h3><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="nibwoz_hcaptcha_save_uninstall">';
+    echo '</section>';
+    Ui::shell_close();
+}
+
+/**
+ * Formulário do cartão Uninstall da seção Sobre (o kit desenha o cartão e o título).
+ *
+ * @param array<string, mixed> $config Configuração atual.
+ */
+function about_uninstall_form( array $config ): void {
+    echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="nibwoz_hcaptcha_save_uninstall">';
     wp_nonce_field( 'nibwoz_hcaptcha_save_uninstall' );
     Ui::toggle( [ 'id' => 'nwz-hc-uninstall-cleanup', 'name' => 'uninstall_cleanup', 'checked' => ! empty( $config['uninstall_cleanup'] ), 'label' => __( 'Delete all data on uninstall', 'nibwoz-hcaptcha' ), 'help' => __( 'When enabled, deleting the plugin from the dashboard removes all settings from the database, including the Site key and Secret key.', 'nibwoz-hcaptcha' ) ] );
-    echo '<p class="description">' . esc_html__( 'Off is the safe default: deactivating or deleting the plugin keeps the data for a possible reinstall. The legacy PHP file and the temporary log are not removed.', 'nibwoz-hcaptcha' ) . '</p><div class="nwz-actions"><button class="button" type="submit" data-nwz-busy-on-submit><span class="dashicons dashicons-saved" aria-hidden="true"></span>' . esc_html__( 'Save preference', 'nibwoz-hcaptcha' ) . '</button></div></form></section>';
-    echo '<section class="nwz-card nwz-danger"><h3>' . esc_html__( 'Restore default settings', 'nibwoz-hcaptcha' ) . '</h3><p>' . esc_html__( 'Restores forms, appearance, security, network, whitelist, diagnostics and the uninstall preference.', 'nibwoz-hcaptcha' ) . '</p><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="nibwoz_hcaptcha_reset">';
+    echo '<p class="description">' . esc_html__( 'Off is the safe default: deactivating or deleting the plugin keeps the data for a possible reinstall. The legacy PHP file and the temporary log are not removed.', 'nibwoz-hcaptcha' ) . '</p><div class="nwz-actions"><button class="button" type="submit" data-nwz-busy-on-submit><span class="dashicons dashicons-saved" aria-hidden="true"></span>' . esc_html__( 'Save preference', 'nibwoz-hcaptcha' ) . '</button></div></form>';
+}
+
+/**
+ * Formulário do cartão Restore default settings da seção Sobre (o kit desenha o cartão e o título).
+ */
+function about_restore_form(): void {
+    echo '<p>' . esc_html__( 'Restores forms, appearance, security, network, whitelist, diagnostics and the uninstall preference.', 'nibwoz-hcaptcha' ) . '</p><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="nibwoz_hcaptcha_reset">';
     wp_nonce_field( 'nibwoz_hcaptcha_reset' );
     Ui::toggle( [ 'id' => 'nwz-hc-keep-keys', 'name' => 'keep_keys', 'checked' => true, 'label' => __( 'Keep current Site key and Secret key', 'nibwoz-hcaptcha' ) ] );
     echo '<label class="nwz-hc-confirm" for="nwz-hc-confirm-reset"><input type="checkbox" id="nwz-hc-confirm-reset" name="confirm_reset" value="1" required><span>' . esc_html__( 'I understand that all other settings will be restored; if I uncheck the option above, both keys will also be deleted.', 'nibwoz-hcaptcha' ) . '</span></label>';
-    echo '<div class="nwz-actions"><button class="button nwz-button-danger" type="submit" data-nwz-busy-on-submit><span class="dashicons dashicons-image-rotate" aria-hidden="true"></span>' . esc_html__( 'Restore default settings', 'nibwoz-hcaptcha' ) . '</button></div></form></section></div></section>';
-    Ui::shell_close();
+    echo '<div class="nwz-actions"><button class="button nwz-button-danger" type="submit" data-nwz-busy-on-submit><span class="dashicons dashicons-image-rotate" aria-hidden="true"></span>' . esc_html__( 'Restore default settings', 'nibwoz-hcaptcha' ) . '</button></div></form>';
 }
