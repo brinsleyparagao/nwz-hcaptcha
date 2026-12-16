@@ -37,7 +37,7 @@ The screens are under **Tools > NWZ hCaptcha**.
 | WordPress | 7.0 or later (tested up to 7.2) |
 | PHP | 8.3 or later |
 | Site type | Single site |
-| Latest release | 1.3.12 |
+| Latest release | 1.3.13 |
 
 ## Installation
 

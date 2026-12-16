@@ -2,6 +2,10 @@
 
 All notable changes to NIBWOZ hCaptcha. Versions follow the `Version` header of the plugin.
 
+## [1.3.13] - 2026-12-16
+### Changed
+- The installation package attached to each GitHub release is built automatically from the tagged version, with the same files as the tested package.
+
 ## [1.3.12] - 2026-12-16
 ### Changed
 - Tested up to WordPress 7.2.
@@ -71,6 +75,7 @@ All notable changes to NIBWOZ hCaptcha. Versions follow the `Version` header of 
 ### Changed
 - Source strings in English with a complete Brazilian Portuguese translation.
 
+[1.3.13]: ../../releases/tag/v1.3.13
 [1.3.12]: ../../releases/tag/v1.3.12
 [1.3.11]: ../../releases/tag/v1.3.11
 [1.3.4]: ../../releases/tag/v1.3.4
