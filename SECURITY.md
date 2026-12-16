@@ -2,16 +2,19 @@
 
 ## Supported versions
 
-Only the latest release of NIBWOZ hCaptcha receives security fixes.
+Only the latest release of NIBWOZ hCaptcha receives security fixes. Update to the latest release before reporting.
 
 ## Reporting a vulnerability
 
-Please do not open a public issue for security problems.
+Please do not open a public issue, pull request or discussion. Report it privately by one of these channels:
 
-Send the details to **falecom@nibwoz.com** with the subject `Security: NIBWOZ hCaptcha`, including:
+- E-mail: [falecom@nibwoz.com](mailto:falecom@nibwoz.com), subject "Security: NIBWOZ hCaptcha"
+- [Support ticket](https://central.nibwoz.com/submitticket.php?step=2&deptid=1)
 
-- the plugin version, WordPress version and PHP version;
-- the steps to reproduce and the impact you observed;
-- whether the issue is already public.
+Include the plugin version, the WordPress and PHP versions, steps to reproduce and the impact you observed. Do not send real customer data.
 
-You will receive an acknowledgement, and the fix will be published in a new release with credit if you want it.
+## What to expect
+
+- A first reply within 5 business days.
+- An assessment and, when confirmed, a fix in a new release, credited to you if you wish.
+- Please keep the report private until the fixed release is published.

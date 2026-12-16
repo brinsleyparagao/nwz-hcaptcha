@@ -2,9 +2,9 @@
 Contributors: brinsleyparagao
 Tags: hcaptcha, captcha, spam, login, woocommerce
 Requires at least: 7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.3.11
+Stable tag: 1.3.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,6 +77,10 @@ The plugin stores its settings, including the hCaptcha keys and the whitelist, i
 
 == Changelog ==
 
+= 1.3.12 =
+* Tested up to WordPress 7.2.
+* The LICENSE file holds the unmodified text of the GNU General Public License v2.
+
 = 1.3.11 =
 * LICENSE file (GNU GPL v2) included. No change to settings or behavior.
 
@@ -134,5 +138,5 @@ The plugin stores its settings, including the hCaptcha keys and the whitelist, i
 
 == Upgrade Notice ==
 
-= 1.3.11 =
-License file included. Settings are kept.
+= 1.3.12 =
+Compatibility with WordPress 7.2 and the full GPL v2 license file. Data and settings are kept.
